@@ -551,14 +551,17 @@ function fmtDate(ts) {
 }
 
 /* ── 홈 공지사항 동적 로드 ── */
-async function loadHomeNotices() {
+async function loadHomeNotices(limit = 5) {
   const container = document.getElementById('notice-list-home');
   if (!container) return;
   try {
     const { data } = await sb.from('notices')
       .select('*').order('is_pinned', { ascending: false })
-      .order('created_at', { ascending: false }).limit(5);
-    if (!data?.length) return;
+      .order('created_at', { ascending: false }).limit(limit);
+    if (!data?.length) {
+      container.innerHTML = '<div class="notice-item"><span class="notice-text" style="color:var(--sub);">등록된 공지가 없습니다</span></div>';
+      return;
+    }
     // 공지 데이터를 임시 저장 (클릭 시 참조)
     window._homeNotices = data;
     container.innerHTML = data.map((n,i) => `
@@ -567,7 +570,9 @@ async function loadHomeNotices() {
         <span class="notice-text">${n.is_pinned ? '📌 ' : ''}${n.title}${n.content ? ' <span style="font-size:.7rem;color:var(--teal);">▶</span>' : ''}</span>
         <span class="notice-date">${n.display_date || fmtDate(n.created_at)}</span>
       </div>`).join('');
-  } catch(e) { /* 오프라인 시 기존 정적 공지 유지 */ }
+  } catch(e) {
+    container.innerHTML = '<div class="notice-item"><span class="notice-text" style="color:var(--sub);">공지를 불러오지 못했습니다</span></div>';
+  }
 }
 
 /* ── 홈 바람생각 최근 3개 로딩 ── */
@@ -657,12 +662,20 @@ async function loadJajuCourses() {
   } catch(e) { /* 오프라인 시 무시 */ }
 }
 
+/* ── 공지 본문: 글자는 그대로 보이고, 주소(https://…)는 누를 수 있는 링크로 ── */
+function linkifyNotice(text) {
+  const esc = String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return esc
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;word-break:break-all;">$1</a>')
+    .replace(/\n/g, '<br>');
+}
+
 /* ── 공지 상세보기 (비관리자용) ── */
 function showNoticeDetail(idx) {
   const n = (window._homeNotices || [])[idx];
   if (!n) return;
   document.getElementById('notice-detail-title').textContent = (n.is_pinned ? '📌 ' : '') + n.title;
-  document.getElementById('notice-detail-content').textContent = n.content || '';
+  document.getElementById('notice-detail-content').innerHTML = linkifyNotice(n.content || '');
   document.getElementById('notice-detail-date').textContent = n.display_date || fmtDate(n.created_at);
   openModal('modal-notice-detail');
 }
