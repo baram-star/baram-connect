@@ -84,6 +84,11 @@
       </div>
     </div>
     <div class="sidebar-section">
+      <div class="nav-item" id="nav-principle" onclick="goPage('principle',this)">
+        <span class="nav-item-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9c2 6 5 10 9 10 6 0 9-6 11-16"/><circle cx="11" cy="19" r="2.6" fill="currentColor" stroke="none"/></svg>
+        </span> 숨몫삶꿈<sup class="nav-sup">교육원리</sup>
+      </div>
       <div class="nav-item" onclick="goPage('academy',this)">
         <span class="nav-item-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1z"/></svg>
@@ -166,6 +171,18 @@
         <span style="font-size:.82rem;font-weight:500;opacity:.88;display:block;margin-top:2px;line-height:1.6;">바람나무숲</span>
       </div>
       <div class="welcome-date">📅 <span id="today-date"></span></div>
+    </div>
+
+    <!-- 숨몫삶꿈 안내 카드 -->
+    <div class="prog-list">
+      <div class="prog-card" onclick="goPage('principle',document.getElementById('nav-principle'))">
+        <div class="prog-card-icon prog-icon-teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 9c2 6 5 10 9 10 6 0 9-6 11-16"/><circle cx="11" cy="19" r="2.6" fill="var(--gold)" stroke="none"/></svg></div>
+        <div class="prog-card-body">
+          <div class="prog-card-name">숨몫삶꿈 교육원리</div>
+          <div class="prog-card-desc">모든 아이는 이미 귀합니다</div>
+        </div>
+        <div class="prog-card-arrow">›</div>
+      </div>
     </div>
 
     <div class="sec-head">
@@ -498,6 +515,164 @@
     </div>
   </section>
 
+  <!-- ── 숨몫삶꿈 교육원리 ── -->
+  <section class="page" id="page-principle">
+    <div class="welcome-card pr-hero">
+      <div class="pr-hero-eyebrow">바람나무숲 교육원리</div>
+      <h1 class="pr-hero-name">숨몫삶꿈</h1>
+      <p class="pr-hero-lead">모든 아이는 이미 귀합니다</p>
+      <p class="pr-hero-desc">자기 몫을 찾아 스스로 살아 내도록 돕는 교육</p>
+    </div>
+
+    <div class="chip-tabs" id="principle-tabs">
+      <button type="button" class="chip chip-sq active" aria-pressed="true" onclick="setPrincipleTab(this,'four')">네 가지 원리</button>
+      <button type="button" class="chip chip-sq" aria-pressed="false" onclick="setPrincipleTab(this,'sweet')">스윗스팟</button>
+      <button type="button" class="chip chip-sq" aria-pressed="false" onclick="setPrincipleTab(this,'class')">수업과 교사</button>
+      <button type="button" class="chip chip-sq" aria-pressed="false" onclick="setPrincipleTab(this,'day')">하루 네 칸</button>
+    </div>
+
+    <!-- 1. 네 가지 원리 -->
+    <div class="principle-tab" id="principle-four">
+      <p class="pr-text">숨몫삶꿈은 ‘모든 아이는 이미 귀하다’는 믿음에서 출발합니다.</p>
+
+      <article class="info-card pr-card">
+        <div class="pr-card-head">
+          <span class="pr-glyph" aria-hidden="true">숨</span>
+          <div><h2 class="pr-name">숨 쉬다 · 회복</h2><p class="pr-line">본래의 숨을 되찾아 나답게 숨 쉽니다</p></div>
+        </div>
+        <p class="pr-text">귀함을 증명하려고 공부할 필요가 없습니다. 아이는 안심할 때 묻고, 틀리고, 다시 해 봅니다.</p>
+        <dl class="pr-do">
+          <div><dt>합니다</dt><dd>안심하고 묻고 틀릴 수 있는 자리를 만듭니다</dd></div>
+          <div class="not"><dt>않습니다</dt><dd>비교하거나 재촉하지 않습니다</dd></div>
+        </dl>
+      </article>
+
+      <article class="info-card pr-card">
+        <div class="pr-card-head">
+          <span class="pr-glyph" aria-hidden="true">몫</span>
+          <div><h2 class="pr-name">몫 찾다 · 발견</h2><p class="pr-line">내 몫을 찾고, 스스로 해냅니다</p></div>
+        </div>
+        <p class="pr-text">몫은 찾아야 해낼 수 있습니다. 찾지 못한 몫은 남이 준 과제로 남고, 찾은 몫은 스스로 해낼 이유가 됩니다.</p>
+        <dl class="pr-do">
+          <div><dt>합니다</dt><dd>같은 글에서도 저마다의 질문을 찾게 합니다</dd></div>
+          <div class="not"><dt>않습니다</dt><dd>모두에게 같은 답과 속도를 요구하지 않습니다</dd></div>
+        </dl>
+      </article>
+
+      <article class="info-card pr-card">
+        <div class="pr-card-head">
+          <span class="pr-glyph" aria-hidden="true">삶</span>
+          <div><h2 class="pr-name">삶 살다 · 통합</h2><p class="pr-line">배운 것을 말과 행동과 관계로 살아 냅니다</p></div>
+        </div>
+        <p class="pr-text">배움은 살아 낼 때 내 것이 됩니다. 마음밭은 매일, 조금씩, 천천히 가꿉니다.</p>
+        <dl class="pr-do">
+          <div><dt>합니다</dt><dd>읽은 것을 말과 글과 행동으로 잇게 합니다</dd></div>
+          <div class="not"><dt>않습니다</dt><dd>배움을 점수로 끝내지 않습니다</dd></div>
+        </dl>
+      </article>
+
+      <article class="info-card pr-card">
+        <div class="pr-card-head">
+          <span class="pr-glyph" aria-hidden="true">꿈</span>
+          <div><h2 class="pr-name">꿈 꾸다 · 확장</h2><p class="pr-line">나의 꿈을 이웃과 세상으로 넓힙니다</p></div>
+        </div>
+        <p class="pr-text">자기 몫을 살아 낸 아이는 그 몫이 누구에게 필요한지 묻게 됩니다.</p>
+        <dl class="pr-do">
+          <div><dt>합니다</dt><dd>아이의 이야기를 이웃과 세상의 문제에 잇습니다</dd></div>
+          <div class="not"><dt>않습니다</dt><dd>꿈을 직업 이름이나 진학 목표로 좁히지 않습니다</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <!-- 2. 스윗스팟 -->
+    <div class="principle-tab" id="principle-sweet" style="display:none">
+      <div class="info-card pr-card">
+        <h2 class="pr-title">온전한 나를 발견하는 곳</h2>
+        <p class="pr-text">아이 안에서 세 가지 힘이 자랍니다.</p>
+        <dl class="pr-axis">
+          <div><dt>영성</dt><dd>삶의 중심과 의미를 찾는 힘</dd></div>
+          <div><dt>인성</dt><dd>이웃과 더불어 사는 힘</dd></div>
+          <div><dt>실력</dt><dd>삶에서 열매를 맺는 힘</dd></div>
+        </dl>
+        <svg class="pr-curve" viewBox="0 0 680 420" role="img" aria-label="관성대로 흘러가던 곡선이, 숨의 회복과 만남이 안팎에서 함께 일어나며 영성, 인성, 실력이 만나는 스윗스팟에 이르고, 거기서 삶과 꿈으로 뻗어 가는 그림">
+          <g fill="none" stroke="#8fa5a5" stroke-width="2.5"><path d="M270 270V52M262 66L270 50L278 66"/><path d="M270 270H590M576 262L592 270L576 278"/><path d="M270 270L150 368M156 352L148 370L167 366"/></g>
+          <g fill="none" stroke="#00938A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 120C80 220 170 270 270 270C430 270 540 210 606 34"/><path d="M584 48L608 28L617 58"/></g>
+          <g fill="none" stroke="#8a5600" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M151 190L137 217M136 203L137 217L149 210"/><path d="M107 274L121 247M109 254L121 247L122 261"/></g>
+          <circle cx="270" cy="270" r="30" fill="#E8A020" fill-opacity=".3"/><circle cx="270" cy="270" r="13" fill="#E8A020"/><circle cx="505" cy="193" r="9" fill="#00938A"/>
+          <g fill="#1a2535" font-size="28" font-weight="700"><text x="270" y="36" text-anchor="middle">실력</text><text x="604" y="280">인성</text><text x="84" y="396">영성</text></g>
+          <g fill="#5a6e6e" font-size="26" font-weight="500"><text x="4" y="62">관성대로</text><text x="4" y="94">흘러가는 때</text></g>
+          <g fill="#006B6B" font-size="28" font-weight="700"><text x="126" y="176">숨 · 회복</text><text x="40" y="302">만남</text><text x="488" y="172" text-anchor="end">삶 · 통합</text><text x="562" y="66" text-anchor="end">꿈 · 확장</text></g>
+          <g fill="#8a5600" font-size="28" font-weight="700"><text x="312" y="326">몫 · 발견 (스윗스팟)</text><text x="312" y="364">온전한 나, 나의 몫</text></g>
+        </svg>
+        <p class="pr-text">영성과 인성과 실력이 만나는 자리에서 아이는 온전한 자신을 발견하고 자기 몫을 찾습니다.</p>
+        <dl class="pr-stack">
+          <div><dt>스윗스팟 이전</dt><dd>관성대로 흘러가는 때입니다. 노력하지 않아도 흘러가지만, 스스로 정한 방향은 아닙니다. 숨의 회복과 만남이 함께 일어날 때 이 흐름이 바뀝니다.</dd></div>
+          <div><dt>스윗스팟 이후</dt><dd>몫을 찾았다고 노력이 줄어드는 것은 아닙니다. 오히려 그때부터 참된 노력이 시작됩니다. <strong>애쓸 이유가 생겼기 때문입니다.</strong></dd></div>
+        </dl>
+        <p class="pr-note">몫을 발견하는 때와 곡선의 모양은 아이마다 다릅니다. 성적을 약속하는 그림이 아닙니다.</p>
+      </div>
+      <div class="info-card pr-card">
+        <h2 class="pr-title">저마다의 길</h2>
+        <p class="pr-text">몫을 찾은 아이들은 대학으로, 봉사 현장으로, 농촌으로 저마다의 길을 떠났습니다. 어느 길이 더 나은 결과인 것은 아닙니다. 스스로 찾은 몫을 따라 나아갔다는 점이 같습니다.</p>
+      </div>
+    </div>
+
+    <!-- 3. 수업과 교사 -->
+    <div class="principle-tab" id="principle-class" style="display:none">
+      <div class="info-card pr-card">
+        <h2 class="pr-title">안과 밖에서 함께 두드립니다</h2>
+        <p class="pr-text">숨의 회복과 만남은 서로 응답하며 함께 일어납니다. 병아리가 알에서 나올 때 안에서는 병아리가, 밖에서는 어미 닭이 함께 쪼는 것과 같습니다. 이를 줄탁동시라고 합니다.</p>
+        <dl class="pr-stack">
+          <div><dt>안에서</dt><dd>아이가 본래의 숨으로 스스로 깨어납니다.</dd></div>
+          <div><dt>밖에서</dt><dd>교사와 책과 공동체가 그 기척에 응답해 두드립니다.</dd></div>
+        </dl>
+        <div class="pr-quote">
+          <p>책을 읽어 오지 않은 날, 이렇게 묻습니다</p>
+          <blockquote>“어디에서 막혔니?<br>거기부터 같이 읽어 보자.”</blockquote>
+        </div>
+      </div>
+      <div class="info-card pr-card">
+        <h2 class="pr-title">논술 수업에서는</h2>
+        <dl class="pr-axis">
+          <div><dt>숨</dt><dd>생각을 열고 배경을 나누며 편안하게 글에 들어갑니다</dd></div>
+          <div><dt>몫</dt><dd>주제를 토론하고 쟁점을 정리하며 자기 질문과 입장을 찾습니다</dd></div>
+          <div><dt>삶</dt><dd>자료를 살펴 다시 토론하고, 자기 생각을 글로 씁니다</dd></div>
+          <div><dt>꿈</dt><dd>글에서 나온 실천 한 가지를 이웃이나 세상과 잇습니다</dd></div>
+        </dl>
+      </div>
+      <div class="info-card pr-card">
+        <h2 class="pr-title">가르치는 일을 자기 몫으로 찾은 교사</h2>
+        <dl class="pr-stack">
+          <div><dt>끝없이 사랑하는 마음</dt><dd>관심을 거두지 않고, 다시 기회를 줍니다</dd></div>
+          <div><dt>민감한 반응</dt><dd>아이의 작은 변화를 주의 깊게 봅니다</dd></div>
+          <div><dt>공동체적인 관계</dt><dd>귀 기울여 듣고, 약속을 지킵니다</dd></div>
+        </dl>
+      </div>
+      <div class="info-card pr-card">
+        <h2 class="pr-title">교사는 때를 읽는 사람입니다</h2>
+        <p class="pr-text">아이의 기척보다 앞서 두드리면 간섭이 되고, 기척을 듣고도 두드리지 않으면 방치가 됩니다. 망설이다 꺼낸 질문 하나, 한 문장에 오래 머무는 눈길이 그 기척일 수 있습니다.</p>
+      </div>
+    </div>
+
+    <!-- 4. 하루 네 칸 -->
+    <div class="principle-tab" id="principle-day" style="display:none">
+      <div class="info-card pr-card">
+        <h2 class="pr-title">가정에서 함께 여는 하루 네 칸</h2>
+        <p class="pr-text">숨몫삶꿈은 하루에도 담깁니다. 네 번, 한마디씩 물어봐 주십시오.</p>
+        <dl class="pr-day">
+          <div><dt><small>아침</small>숨</dt><dd>“몸과 마음을 깨우는 시간을 가졌니?”</dd></div>
+          <div><dt><small>낮</small>몫</dt><dd>“오늘 네 몫은 무엇이었니?”</dd></div>
+          <div><dt><small>저녁</small>삶</dt><dd>“오늘 네 마음은 어때?”</dd></div>
+          <div><dt><small>밤</small>꿈</dt><dd>“내일은 어떻게 준비하고 싶니?”</dd></div>
+        </dl>
+        <p class="pr-note">잘하고 못함을 매기지 않습니다. 비어 있는 칸이 있어도 괜찮습니다. 내일 다시 시작하면 됩니다.</p>
+      </div>
+    </div>
+
+    <p class="pr-root">숨몫삶꿈은 기독교 정신에 뿌리를 두고 있으며, 신앙과 관계없이 모든 아이를 귀하게 여기는 마음으로 가르칩니다.</p>
+    <button type="button" class="btn-primary" onclick="goPage('consult',null)">상담 안내 보기</button>
+  </section>
+
   <!-- ── WATCH 바람나무숲 이야기 ── -->
   <section class="page" id="page-about">
     <!-- WATCH 로고 헤더 -->
@@ -525,7 +700,7 @@
           </div>
           <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#f8fffe;border-radius:12px;border-left:3px solid var(--teal);">
             <div style="font-size:1.05rem;font-weight:800;color:var(--teal);width:22px;flex-shrink:0;">몫</div>
-            <div><div style="font-size:.82rem;font-weight:700;color:var(--navy);">몫 — 몫 찾다 <span style="font-weight:500;color:var(--sub);font-size:.74rem;">낮</span></div><div style="font-size:.78rem;color:var(--sub);margin-top:2px;">내가 해야 할 배움을 해냅니다</div></div>
+            <div><div style="font-size:.82rem;font-weight:700;color:var(--navy);">몫 — 몫 찾다 <span style="font-weight:500;color:var(--sub);font-size:.74rem;">낮</span></div><div style="font-size:.78rem;color:var(--sub);margin-top:2px;">내 몫을 찾고, 스스로 해냅니다</div></div>
           </div>
           <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#f8fffe;border-radius:12px;border-left:3px solid var(--gold);">
             <div style="font-size:1.05rem;font-weight:800;color:var(--gold);width:22px;flex-shrink:0;">삶</div>

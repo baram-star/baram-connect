@@ -171,6 +171,16 @@ function closeSidebar(){
   menuBtn.classList.remove('open');
 }
 
+/* ── 숨몫삶꿈 바로 가는 주소 /principle ── */
+function syncPrincipleUrl(id) {
+  const path = window.location.pathname;
+  if (id === 'principle' && path !== '/principle' && path !== '/admin') {
+    history.replaceState(null, '', '/principle');
+  } else if (id !== 'principle' && path === '/principle') {
+    history.replaceState(null, '', '/');
+  }
+}
+
 /* ── 페이지 전환 ── */
 
 function showAcademyFullSchedule(){
@@ -251,6 +261,7 @@ function goPage(id, navEl){
   if(id==='jaju'){ loadJajuCourses(); }
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   if(navEl) navEl.classList.add('active');
+  syncPrincipleUrl(id);
   window.scrollTo(0,0);
   closeSidebar();
 }
@@ -303,6 +314,17 @@ function setJajuTab(el, tabId) {
 function setChip(el){
   el.closest('.chip-tabs').querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
+}
+
+/* ── 숨몫삶꿈 교육원리 탭 ── */
+function setPrincipleTab(el, tabId) {
+  document.querySelectorAll('#principle-tabs .chip').forEach(c => {
+    c.classList.toggle('active', c === el);
+    c.setAttribute('aria-pressed', c === el ? 'true' : 'false');
+  });
+  document.querySelectorAll('.principle-tab').forEach(t => t.style.display = 'none');
+  const tab = document.getElementById('principle-' + tabId);
+  if (tab) tab.style.display = 'block';
 }
 
 /* ── 바람나무숲은? 탭 ── */
@@ -1014,6 +1036,7 @@ async function updateStatus(table, id, status, reloadFn) {
 /* ── 앱 시작 시 공지 로드 ── */
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[data-link="growpath"]').forEach(a => { a.href = CONFIG.growpathUrl; });
+  if (window.location.pathname === '/principle') goPage('principle', document.getElementById('nav-principle'));
   loadHomeNotices();
   loadHomeBlog();
   loadJajuCourses();

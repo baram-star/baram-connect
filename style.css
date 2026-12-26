@@ -417,6 +417,40 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 /* ══ DIVIDER ══ */
 .divider{height:1px;background:var(--border);margin:20px 0;}
 
+/* ══ 숨몫삶꿈 교육원리 ══ */
+#page-principle{word-break:keep-all;}
+.pr-hero-eyebrow{font-size:.8rem;color:rgba(255,255,255,.9);}
+.pr-hero.welcome-card{background:var(--teal-d);}
+.pr-hero-name{font-size:2rem;font-weight:800;line-height:1.4;}
+.pr-hero-lead{font-size:1.1rem;font-weight:700;margin-top:8px;line-height:1.6;}
+.pr-hero-desc{font-size:.9rem;color:rgba(255,255,255,.92);line-height:1.7;}
+.pr-card{padding:20px 18px;}
+.pr-card-head{display:flex;align-items:center;gap:16px;margin-bottom:12px;}
+.pr-glyph{flex-shrink:0;font-size:2.5rem;font-weight:800;line-height:1.1;color:var(--teal-d);}
+.pr-name{font-size:.88rem;font-weight:700;color:var(--teal-d);line-height:1.5;}
+.pr-line{font-size:1.02rem;font-weight:700;color:var(--navy);line-height:1.55;}
+.pr-title{font-size:1.1rem;font-weight:800;color:var(--teal-d);line-height:1.5;margin-bottom:10px;}
+.pr-text{font-size:.94rem;color:var(--navy);line-height:1.8;margin-bottom:14px;}
+.pr-card>:last-child{margin-bottom:0;}
+.pr-note{font-size:.86rem;color:var(--sub);line-height:1.75;}
+.pr-do{background:#eef8f7;border-radius:10px;padding:12px 14px;display:grid;gap:8px;font-size:.9rem;line-height:1.65;}
+.pr-do>div,.pr-axis>div{display:flex;gap:12px;}
+.pr-do dt{flex:0 0 4.2em;font-weight:700;color:var(--teal-d);}
+.pr-do .not dt,.pr-do .not dd{color:#4b5f60;}
+.pr-axis,.pr-stack,.pr-day{margin-bottom:14px;font-size:.94rem;line-height:1.7;}
+.pr-axis>div,.pr-stack>div,.pr-day>div{border-top:1px solid var(--border);padding:10px 0;}
+.pr-axis dt{flex:0 0 2.4em;font-weight:800;color:var(--teal-d);}
+.pr-stack dt{font-weight:700;color:var(--teal-d);}
+.pr-day>div{display:flex;align-items:center;gap:18px;padding:12px 0;}
+.pr-day dt{flex:0 0 2em;text-align:center;font-size:1.7rem;font-weight:800;line-height:1.2;color:var(--teal-d);}
+.pr-day dt small{display:block;font-size:.8rem;font-weight:500;color:var(--sub);}
+.pr-day dd{font-size:1rem;font-weight:500;}
+.pr-curve{display:block;width:100%;max-width:520px;height:auto;margin:4px auto 14px;font-family:inherit;}
+.pr-quote{background:var(--teal-d);color:#fff;border-radius:12px;padding:18px;}
+.pr-quote p{font-size:.86rem;line-height:1.6;margin-bottom:6px;}
+.pr-quote blockquote{font-size:1.15rem;font-weight:700;line-height:1.6;}
+.pr-root{font-size:.86rem;color:var(--sub);line-height:1.8;margin:20px 2px 16px;}
+
 /* ══ DESKTOP ══ */
 @media(min-width:768px){
   .sidebar{transform:translateX(0) !important;box-shadow:none;border-right:1px solid var(--border);}
