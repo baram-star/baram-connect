@@ -419,6 +419,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 
 /* ══ 숨몫삶꿈 교육원리 ══ */
 #page-principle{word-break:keep-all;}
+.pr-hero-mark{display:block;width:84px;height:auto;margin-bottom:12px;}
+.pr-symbol{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:inherit;}
 .pr-hero-eyebrow{font-size:.8rem;color:rgba(255,255,255,.9);}
 .pr-hero.welcome-card{background:var(--teal-d);}
 .pr-hero-name{font-size:2rem;font-weight:800;line-height:1.4;}
