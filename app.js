@@ -10,7 +10,7 @@ const CONFIG = {
 
   /* ── 연락처 (여러 곳에 자동 반영됩니다) ── */
   contact: {
-    phone:   "010-7207-9004",
+    phone:   "010-3160-8004",
     email:   "baram@baramnamu.net",
     address: "경기도 용인시 기흥구 보라동",
     hours:   "월~토 10:00 – 21:00",
