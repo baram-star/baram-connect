@@ -99,7 +99,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
         </span> 공부<sup class="nav-sup">국어/논술/독서 전문</sup>
       </div>
-      <div class="nav-item" onclick="goPage('blog',this)">
+      <div id="nav-blog" class="nav-item" onclick="goPage('blog',this)">
         <span class="nav-item-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
         </span> 생각<sup class="nav-sup">삶/책/교육단상</sup>
@@ -457,6 +457,13 @@
     <div id="blog-life" class="blog-tab" style="display:none;"><div id="blog-list-life" style="padding:12px 0;"></div></div>
     <div id="blog-book" class="blog-tab" style="display:none;"><div id="blog-list-book" style="padding:12px 0;"></div></div>
     <div id="blog-edu"  class="blog-tab" style="display:none;"><div id="blog-list-edu"  style="padding:12px 0;"></div></div>
+  </section>
+
+  <!-- ── 바람생각 글 전체 보기 ── -->
+  <section class="page" id="page-post">
+    <button type="button" class="post-back" onclick="backToBlogList()">← 바람생각 목록</button>
+    <article class="post-view" id="post-view"></article>
+    <button type="button" class="post-back" onclick="backToBlogList()">← 바람생각 목록</button>
   </section>
 
   <!-- ── 교육저널 ── -->

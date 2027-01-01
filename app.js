@@ -262,6 +262,9 @@ function goPage(id, navEl){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   if(navEl) navEl.classList.add('active');
   syncPrincipleUrl(id);
+  if (id !== 'post' && new URLSearchParams(window.location.search).has('post')) {
+    history.replaceState(null, '', window.location.pathname);
+  }
   window.scrollTo(0,0);
   closeSidebar();
 }
@@ -612,12 +615,12 @@ async function loadHomeBlog() {
       return;
     }
     list.innerHTML = data.map(p => `
-      <div class="blog-card" onclick="goPage('blog',null)">
+      <div class="blog-card" onclick="openBlogPost('${p.id}')">
         <div class="blog-meta">
           <span class="blog-cat">${p.category || ''}</span>
           <span>${fmtDate(p.created_at)}</span>
         </div>
-        <div class="blog-title">${p.title}</div>
+        <div class="blog-title">${escapeBlog(p.title)}</div>
         ${p.tags?.length ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">${p.tags.map(t=>`<span style="font-size:.68rem;background:#e6f7f6;color:var(--teal);padding:2px 7px;border-radius:8px;">#${t}</span>`).join('')}</div>` : ''}
       </div>`).join('');
   } catch(e) { list.innerHTML = ''; }
@@ -645,18 +648,100 @@ async function loadBlogPosts(category) {
           <span class="blog-cat">${p.category || ''}</span>
           <span>${fmtDate(p.created_at)}</span>
         </div>
-        <div class="blog-title">${p.title}</div>
-        ${p.content ? `<div class="blog-excerpt">${p.content.substring(0,80)}${p.content.length>80?'…':''}</div>` : ''}
+        <div class="blog-title">${escapeBlog(p.title)}</div>
+        ${p.content ? `<div class="blog-excerpt">${blogExcerpt(p.content)}</div>` : ''}
         ${p.tags?.length ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">${p.tags.map(t=>`<span style="font-size:.68rem;background:#e6f7f6;color:var(--teal);padding:2px 7px;border-radius:8px;">#${t}</span>`).join('')}</div>` : ''}
       </div>`).join('');
     listEl.dataset.loaded = '1';
   } catch(e) { listEl.innerHTML = ''; }
 }
 
-function openBlogPost(id) {
-  // 글 상세보기 모달 (추후 확장 가능)
-  goPage('blog', null);
+/* ── 바람생각 글 전체 보기 (주소: /?post=글번호) ── */
+let _blogListScroll = 0, _postFrom = null;  // 글을 연 자리: 'blog' 또는 'home'
+
+function escapeBlog(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+// 드라이브의 .md 글을 그대로 붙여 넣어도 되도록 줄 끝과 \# \* 표시를 정리
+function cleanBlogText(s) {
+  return String(s || '').replace(/\r\n?/g, '\n').replace(/\\([#*_>\-])/g, '$1').trim();
+}
+function blogExcerpt(content) {
+  const t = cleanBlogText(content).split('\n')
+    .filter((l, i) => !(i === 0 && /^#{1,3}\s/.test(l)))
+    .join(' ').replace(/^#{1,3}\s+/gm, '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
+  return escapeBlog(t.substring(0, 80)) + (t.length > 80 ? '…' : '');
+}
+function renderBlogBody(content, title) {
+  const inline = t => escapeBlog(t)
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+  let text = cleanBlogText(content);
+  // 첫 줄 제목이 글 제목과 같으면 두 번 보이지 않게 뺀다
+  const first = text.match(/^#{1,3}\s+(.+)(\n|$)/);
+  const key = t => t.replace(/[\s*]/g, '');
+  if (first && title && (key(first[1]).includes(key(title)) || key(title).includes(key(first[1])))) {
+    text = text.slice(first[0].length).trim();
+  }
+  return text.split(/\n\s*\n/).map((block, i) => {
+    const b = block.trim();
+    if (!b) return '';
+    const h = b.match(/^#{1,3}\s+(.+)$/);
+    if (h) return `<h3>${inline(h[1])}</h3>`;
+    if (/^(-{3,}|\*{3,})$/.test(b)) return '<hr>';
+    if (i === 0 && /^\*[^*\n]+\*$/.test(b)) return `<p class="post-sub">${inline(b.slice(1, -1))}</p>`;
+    return `<p>${inline(b)}</p>`;
+  }).join('');
+}
+
+function openBlogPost(id) {
+  _postFrom = document.getElementById('page-blog').classList.contains('active') ? 'blog' : 'home';
+  _blogListScroll = window.scrollY;
+  if (window.location.pathname !== '/admin') {
+    history.pushState({ post: id }, '', '/?post=' + encodeURIComponent(id));
+  }
+  showBlogPost(id);
+}
+
+async function showBlogPost(id) {
+  goPage('post', document.getElementById('nav-blog'));
+  const el = document.getElementById('post-view');
+  const msg = t => { el.innerHTML = `<div class="post-msg">${t}</div>`; };
+  el.dataset.id = id;
+  msg('불러오는 중...');
+  let p = null, failed = false;
+  try {
+    const { data, error } = await sb.from('blog_posts').select('*').eq('published', true).eq('id', id).limit(1);
+    p = data?.[0];
+    failed = !!error && error.code !== '22P02';  // 22P02: 글번호 형식이 잘못된 주소
+  } catch(e) { failed = true; }
+  if (el.dataset.id !== String(id)) return;  // 그사이 다른 글을 열었으면 그만둔다
+  if (failed) { msg('글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'); return; }
+  if (!p) { msg('찾으시는 글이 없습니다.'); return; }
+  const dt = new Date(p.created_at);
+  el.innerHTML = `
+    <div class="blog-meta"><span class="blog-cat">${escapeBlog(p.category)}</span><span>${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일</span></div>
+    <h2 class="post-title">${escapeBlog(p.title)}</h2>
+    <div class="post-body">${renderBlogBody(p.content, p.title)}</div>
+    ${p.tags?.length ? `<div class="post-tags">${p.tags.map(t => `<span>#${escapeBlog(t)}</span>`).join('')}</div>` : ''}`;
+}
+
+function backToBlogList() {
+  if (_postFrom === 'blog' && history.state?.post) { history.back(); return; }
+  goPage('blog', document.getElementById('nav-blog'));
+}
+
+// 휴대폰의 '뒤로' 단추: 글을 열기 전에 보던 자리로 돌아가기
+window.addEventListener('popstate', () => {
+  const id = new URLSearchParams(window.location.search).get('post');
+  if (id) { showBlogPost(id); return; }
+  if (document.getElementById('page-post').classList.contains('active')) {
+    if (_postFrom === 'home') goPage('home', null);
+    else goPage('blog', document.getElementById('nav-blog'));
+    window.scrollTo(0, _blogListScroll);
+  }
+});
 
 /* ── 자주국어 수업안내 동적 로딩 ── */
 async function loadJajuCourses() {
@@ -855,6 +940,7 @@ async function loadAdminBlog() {
   if (!list) return;
   list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--sub);">불러오는 중...</div>';
   const { data, error } = await sb.from('blog_posts').select('*').order('created_at', { ascending: false });
+  window._adminBlogPosts = data || [];
   if (error) { list.innerHTML = `<div style="color:#dc2626;padding:12px;">${error.message}</div>`; return; }
   if (!data.length) { list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--sub);">작성된 글이 없습니다</div>'; return; }
   list.innerHTML = data.map(p => `
@@ -866,7 +952,7 @@ async function loadAdminBlog() {
       <div class="nadm-date">${p.category} · ${fmtDate(p.created_at)}</div>
       ${p.excerpt ? `<div style="font-size:.78rem;color:var(--sub);margin-top:3px;">${p.excerpt}</div>` : ''}
       <div class="nadm-actions">
-        <button class="btn-sm btn-edit" onclick='editBlogPost(${JSON.stringify(p)})'>수정</button>
+        <button class="btn-sm btn-edit" onclick="editBlogPost(window._adminBlogPosts.find(x => String(x.id) === '${p.id}'))">수정</button>
         <button class="btn-sm btn-del" onclick="deleteBlogPost('${p.id}')">삭제</button>
         <button class="btn-sm btn-confirm" onclick="togglePublish('${p.id}',${!p.published})">${p.published?'비공개':'공개'}</button>
       </div>
@@ -1037,6 +1123,8 @@ async function updateStatus(table, id, status, reloadFn) {
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[data-link="growpath"]').forEach(a => { a.href = CONFIG.growpathUrl; });
   if (window.location.pathname === '/principle') goPage('principle', document.getElementById('nav-principle'));
+  const postId = new URLSearchParams(window.location.search).get('post');
+  if (postId) showBlogPost(postId);
   loadHomeNotices();
   loadHomeBlog();
   loadJajuCourses();
